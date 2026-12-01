@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abhay Chavda · Portfolio</title>
+<meta name="description" content="Abhay Chavda: AI/ML and backend developer building ML-powered APIs, AI agents and reinforcement learning systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f7f5; --surface:#ffffff; --text:#16181d; --muted:#5b616e; --line:#e4e4e0;
+  --accent:#3b5bdb; --accent-soft:#e8edff; --chip:#f0f0ec;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1014; --surface:#161920; --text:#eceef2; --muted:#9aa1ae; --line:#262a33;
+    --accent:#8ea2ff; --accent-soft:#1c2340; --chip:#1d212a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1014; --surface:#161920; --text:#eceef2; --muted:#9aa1ae; --line:#262a33;
+  --accent:#8ea2ff; --accent-soft:#1c2340; --chip:#1d212a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+@media (max-width:600px){.wrap{padding:0 16px}}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-weight:800;text-decoration:none;letter-spacing:-.02em}
+.logo span{color:var(--accent)}
+.links{display:flex;gap:22px;align-items:center}
+.links a{text-decoration:none;color:var(--muted);font-size:.92rem;font-weight:500}
+.links a:hover{color:var(--text)}
+#theme{background:none;border:1px solid var(--line);color:var(--text);border-radius:8px;width:34px;height:34px;cursor:pointer;font-size:15px}
+@media (max-width:640px){.links a.hide-sm{display:none}}
+
+/* hero */
+.hero{padding:96px 0 72px}
+.eyebrow{font-family:"JetBrains Mono",monospace;font-size:.85rem;color:var(--accent);margin-bottom:18px}
+h1{font-size:clamp(2.4rem,6vw,4rem);line-height:1.05;letter-spacing:-.035em;font-weight:800;max-width:14ch}
+.lede{font-size:clamp(1.05rem,2vw,1.2rem);color:var(--muted);max-width:60ch;margin-top:22px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;font-weight:600;font-size:.95rem;text-decoration:none;border:1px solid var(--line);background:var(--surface)}
+.btn.primary{background:var(--text);color:var(--bg);border-color:var(--text)}
+.btn:hover{transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:56px;max-width:640px}
+.stat b{display:block;font-size:1.6rem;letter-spacing:-.02em}
+.stat span{color:var(--muted);font-size:.88rem}
+
+section{padding:72px 0;border-top:1px solid var(--line)}
+h2{font-size:1.75rem;letter-spacing:-.02em;margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:36px;max-width:60ch}
+
+/* projects */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.card.feature{grid-column:1/-1}
+.card .kind{font-family:"JetBrains Mono",monospace;font-size:.75rem;color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+.card h3{font-size:1.25rem;margin:8px 0 10px;letter-spacing:-.01em}
+.card p{color:var(--muted);font-size:.96rem}
+.card ul{color:var(--muted);font-size:.93rem;margin:12px 0 0 18px}
+.metric{display:flex;gap:28px;margin-top:18px;flex-wrap:wrap}
+.metric div b{font-size:1.5rem;display:block;color:var(--text)}
+.metric div span{font-size:.82rem;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:20px}
+.tag{font-family:"JetBrains Mono",monospace;font-size:.74rem;background:var(--chip);padding:4px 9px;border-radius:6px;color:var(--muted)}
+.card a.more{margin-top:16px;font-weight:600;font-size:.9rem;color:var(--accent);text-decoration:none}
+.card a.more:hover{text-decoration:underline}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+@media (max-width:860px){.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.skills{grid-template-columns:1fr}}
+.skill h4{font-size:.95rem;margin-bottom:10px}
+.skill .tags{padding-top:0}
+
+/* about + contact */
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:40px}
+@media (max-width:760px){.about{grid-template-columns:1fr}}
+.about p{color:var(--muted);margin-bottom:14px}
+.facts{align-self:start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.facts div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.93rem}
+.facts div:last-child{border:0}
+.facts span{color:var(--muted)}
+.contact{text-align:center}
+.contact .cta{justify-content:center}
+footer{padding:32px 0;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);text-align:center}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">abhay<span>.</span>chavda</a>
+    <div class="links">
+      <a href="#projects">Projects</a>
+      <a class="hide-sm" href="#skills">Skills</a>
+      <a class="hide-sm" href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <button id="theme" aria-label="Toggle dark mode">◐</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="eyebrow">// AI/ML &amp; backend developer</div>
+    <h1>Hi, I'm Abhay. I turn models into products.</h1>
+    <p class="lede">I build machine-learning APIs, AI agents and reinforcement learning systems, and wire them into full-stack apps with FastAPI, React and the cloud. My work focuses on e-commerce intelligence: pricing, seller analytics and automated customer support.</p>
+    <div class="cta">
+      <a class="btn primary" href="#projects">View projects →</a>
+      <a class="btn" href="https://github.com/Abhay-Chavda" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>95%</b><span>win rate of my PPO agent (from a 28% baseline)</span></div>
+      <div class="stat"><b>5+</b><span>shipped ML, AI and full-stack projects</span></div>
+      <div class="stat"><b>FastAPI</b><span>my go-to for production-style APIs</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Selected projects</h2>
+    <p class="sub">A mix of internship work, research experiments and full-stack builds.</p>
+    <div class="grid">
+
+      <article class="card feature">
+        <div class="kind">Reinforcement learning</div>
+        <h3>RL Card Battle Agent</h3>
+        <p>A custom Gymnasium environment for a real-time, card-based battle game, with a PPO agent trained to choose which cards to deploy and when. It includes a random-agent baseline, multi-seed training and evaluation scripts, and tests for the environment.</p>
+        <div class="metric">
+          <div><b>28%</b><span>random baseline win rate</span></div>
+          <div><b>95%</b><span>PPO win rate (seed 7)</span></div>
+          <div><b>100k</b><span>training timesteps</span></div>
+        </div>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Stable-Baselines3</span><span class="tag">PPO</span><span class="tag">Gymnasium</span></div>
+        <a class="more" href="https://github.com/Abhay-Chavda/Reinforcement_Learning_Clash_Royale" target="_blank" rel="noopener">View on GitHub →</a>
+      </article>
+
+      <article class="card">
+        <div class="kind">Machine learning · Internship</div>
+        <h3>BuyBox Price Predictor API</h3>
+        <p>Recommends the best selling price for a marketplace listing by scoring candidate prices on price × probability of winning the Buy Box. The public version reproduces the internship pipeline on synthetic data.</p>
+        <ul><li>Feature engineering on seller and competitor history</li><li>Swagger docs, Pydantic validation, Docker image</li></ul>
+        <div class="tags"><span class="tag">FastAPI</span><span class="tag">scikit-learn</span><span class="tag">Pandas</span><span class="tag">Docker</span></div>
+        <a class="more" href="https://github.com/Abhay-Chavda/BuyBox-Predictor" target="_blank" rel="noopener">View on GitHub →</a>
+      </article>
+
+      <article class="card">
+        <div class="kind">Full-stack · AI agents</div>
+        <h3>Seller Intelligence</h3>
+        <p>A seller operations platform that tracks sales across platforms: revenue dashboard, inventory with low-stock alerts, orders, and exports, plus an Azure AI Foundry agent that can call the app's own tools.</p>
+        <ul><li>JWT auth, SQLAlchemy models, REST API</li><li>React + TypeScript frontend</li></ul>
+        <div class="tags"><span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Azure AI</span></div>
+        <a class="more" href="https://github.com/Abhay-Chavda/Seller-Intellegence" target="_blank" rel="noopener">View on GitHub →</a>
+      </article>
+
+      <article class="card">
+        <div class="kind">AI agents</div>
+        <h3>WillowCommerce Support Agent</h3>
+        <p>An AI customer-support agent that checks, cancels and refunds orders through a FastAPI + PostgreSQL order API. It always fetches order state and applies business rules before acting, and turns API conflicts into friendly replies.</p>
+        <div class="tags"><span class="tag">Azure AI Foundry</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">OpenAPI tools</span></div>
+        <a class="more" href="https://github.com/Abhay-Chavda/WillowCommerce-API" target="_blank" rel="noopener">View on GitHub →</a>
+      </article>
+
+      <article class="card">
+        <div class="kind">Web · Team project</div>
+        <h3>Moments Restro</h3>
+        <p>A full-stack restaurant management system for menus, orders and customer interactions, built with a team as a college web development project.</p>
+        <div class="tags"><span class="tag">JavaScript</span><span class="tag">Node.js</span><span class="tag">HTML/CSS</span></div>
+        <a class="more" href="https://github.com/Abhay-Chavda/Momento-Restro" target="_blank" rel="noopener">View on GitHub →</a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <p class="sub">Tools I use regularly across my projects.</p>
+    <div class="skills">
+      <div class="skill"><h4>Languages</h4><div class="tags"><span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">TypeScript</span><span class="tag">SQL</span><span class="tag">HTML/CSS</span></div></div>
+      <div class="skill"><h4>ML &amp; RL</h4><div class="tags"><span class="tag">scikit-learn</span><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Stable-Baselines3</span><span class="tag">Gymnasium</span></div></div>
+      <div class="skill"><h4>Backend &amp; AI</h4><div class="tags"><span class="tag">FastAPI</span><span class="tag">SQLAlchemy</span><span class="tag">PostgreSQL</span><span class="tag">Azure AI Foundry</span><span class="tag">JWT</span></div></div>
+      <div class="skill"><h4>Frontend &amp; Ops</h4><div class="tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Docker</span><span class="tag">Vercel</span><span class="tag">Render</span><span class="tag">Git</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about">
+    <div>
+      <h2>About me</h2>
+      <p class="sub" style="margin-bottom:20px">Student developer based in India.</p>
+      <p>I enjoy the part of software where data science meets engineering: taking a model out of a notebook and making it something people can call, trust and build on.</p>
+      <p>During my internship I worked on Buy Box pricing for marketplace sellers, which got me interested in e-commerce intelligence. Since then I've been building AI agents that act on real APIs and experimenting with reinforcement learning for game-playing agents.</p>
+    </div>
+    <div class="facts">
+      <div><span>Focus</span><b>ML APIs · AI agents · RL</b></div>
+      <div><span>Location</span><b>India</b></div>
+      <div><span>Stack</span><b>Python · FastAPI · React</b></div>
+      <div><span>Status</span><b>Open to opportunities</b></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>Let's work together</h2>
+    <p class="sub" style="margin:0 auto 8px">I'm open to internships, full-time roles and interesting collaborations.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://www.linkedin.com/in/abhay-chavda" target="_blank" rel="noopener">Message me on LinkedIn</a>
+      <a class="btn" href="https://github.com/Abhay-Chavda" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>© <span id="y"></span> Abhay Chavda · Built with plain HTML &amp; CSS</footer>
+
+<script>
+document.getElementById('y').textContent=new Date().getFullYear();
+const root=document.documentElement;
+try{const t=localStorage.getItem('theme');if(t)root.dataset.theme=t;}catch(e){}
+document.getElementById('theme').onclick=()=>{
+  const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme=dark?'light':'dark';
+  try{localStorage.setItem('theme',root.dataset.theme);}catch(e){}
+};
+</script>
+</body>
+</html>
