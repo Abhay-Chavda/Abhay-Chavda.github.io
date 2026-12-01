@@ -5,220 +5,376 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Abhay Chavda · Portfolio</title>
 <meta name="description" content="Abhay Chavda: AI/ML and backend developer building ML-powered APIs, AI agents and reinforcement learning systems.">
+<meta name="theme-color" content="#0d0618">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f7f7f5; --surface:#ffffff; --text:#16181d; --muted:#5b616e; --line:#e4e4e0;
-  --accent:#3b5bdb; --accent-soft:#e8edff; --chip:#f0f0ec;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#0e1014; --surface:#161920; --text:#eceef2; --muted:#9aa1ae; --line:#262a33;
-    --accent:#8ea2ff; --accent-soft:#1c2340; --chip:#1d212a;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#0e1014; --surface:#161920; --text:#eceef2; --muted:#9aa1ae; --line:#262a33;
-  --accent:#8ea2ff; --accent-soft:#1c2340; --chip:#1d212a;
+  --bg:#0d0618; --bg2:#140a26; --text:#efe9ff; --muted:#a99cc6; --line:rgba(180,150,255,.14);
+  --violet:#8b5cf6; --pink:#c084fc; --cyan:#67e8f9;
+  --glass:rgba(40,22,72,.55); --glass-strong:rgba(48,26,88,.78);
+  --grad:linear-gradient(90deg,#a78bfa,#f0abfc 55%,#67e8f9);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+html,body{overflow-x:clip}
+body{background:var(--bg);color:var(--text);font-family:Poppins,system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px;position:relative}
 @media (max-width:600px){.wrap{padding:0 16px}}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mono{font-family:"JetBrains Mono",monospace}
+
+/* ambient glows */
+.glow{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:0;opacity:.55}
 
 /* nav */
-nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
-.logo{font-weight:800;text-decoration:none;letter-spacing:-.02em}
-.logo span{color:var(--accent)}
-.links{display:flex;gap:22px;align-items:center}
-.links a{text-decoration:none;color:var(--muted);font-size:.92rem;font-weight:500}
+nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+nav.scrolled{background:rgba(13,6,24,.72);backdrop-filter:blur(14px);border-color:var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;font-weight:700;text-decoration:none;background:linear-gradient(135deg,#7c3aed,#c026d3);box-shadow:0 0 24px rgba(168,85,247,.55);font-size:.95rem}
+.links{display:flex;gap:30px}
+.links a{text-decoration:none;color:var(--muted);font-size:.92rem;transition:color .2s}
 .links a:hover{color:var(--text)}
-#theme{background:none;border:1px solid var(--line);color:var(--text);border-radius:8px;width:34px;height:34px;cursor:pointer;font-size:15px}
-@media (max-width:640px){.links a.hide-sm{display:none}}
+@media (max-width:640px){.links{gap:18px}.links a.hide-sm{display:none}}
 
 /* hero */
-.hero{padding:96px 0 72px}
-.eyebrow{font-family:"JetBrains Mono",monospace;font-size:.85rem;color:var(--accent);margin-bottom:18px}
-h1{font-size:clamp(2.4rem,6vw,4rem);line-height:1.05;letter-spacing:-.035em;font-weight:800;max-width:14ch}
-.lede{font-size:clamp(1.05rem,2vw,1.2rem);color:var(--muted);max-width:60ch;margin-top:22px}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;font-weight:600;font-size:.95rem;text-decoration:none;border:1px solid var(--line);background:var(--surface)}
-.btn.primary{background:var(--text);color:var(--bg);border-color:var(--text)}
-.btn:hover{transform:translateY(-1px)}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:56px;max-width:640px}
-.stat b{display:block;font-size:1.6rem;letter-spacing:-.02em}
-.stat span{color:var(--muted);font-size:.88rem}
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;padding:110px 0 60px;overflow:hidden}
+#scene{position:absolute;inset:0;z-index:0}
+#scene canvas{display:block}
+.hero .wrap{z-index:2;width:100%}
+.hero-inner{max-width:600px}
+.hello{display:flex;align-items:center;gap:16px;margin-bottom:26px}
+.avatar{width:76px;height:76px;border-radius:22px;overflow:hidden;position:relative;flex:none;background:linear-gradient(135deg,#7c3aed,#db2777);box-shadow:0 0 0 2px rgba(192,132,252,.5),0 12px 40px rgba(124,58,237,.55);transform:perspective(400px) rotateY(-12deg) rotateX(6deg)}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.avatar span{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;font-size:1.5rem}
+.hello small{display:block;color:var(--muted);font-size:.85rem}
+.hello b{font-size:1.15rem;font-weight:600}
+h1{font-size:clamp(2.3rem,5.6vw,4.1rem);line-height:1.08;font-weight:600;letter-spacing:-.02em}
+.lede{color:var(--muted);font-size:clamp(1rem,1.8vw,1.12rem);margin-top:22px;max-width:56ch}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.btn{position:relative;display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:999px;font-weight:500;font-size:.95rem;text-decoration:none;border:1px solid var(--line);background:rgba(255,255,255,.04);backdrop-filter:blur(6px);transition:transform .2s,box-shadow .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);border-color:rgba(192,132,252,.6)}
+.btn.primary{background:linear-gradient(135deg,#7c3aed,#c026d3);border-color:transparent;box-shadow:0 10px 30px rgba(168,85,247,.45)}
+.btn.primary:hover{box-shadow:0 14px 40px rgba(168,85,247,.65)}
+.scroll-hint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:2;color:var(--muted);font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:8px}
+.scroll-hint i{width:1px;height:36px;background:linear-gradient(var(--pink),transparent);animation:drip 2s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
-section{padding:72px 0;border-top:1px solid var(--line)}
-h2{font-size:1.75rem;letter-spacing:-.02em;margin-bottom:8px}
-.sub{color:var(--muted);margin-bottom:36px;max-width:60ch}
+section{position:relative;padding:110px 0;overflow-x:clip}
+.eyebrow{font-family:"JetBrains Mono",monospace;color:var(--pink);font-size:.85rem;margin-bottom:10px}
+h2{font-size:clamp(1.8rem,3.6vw,2.6rem);font-weight:600;letter-spacing:-.015em;line-height:1.15}
+.sub{color:var(--muted);margin-top:12px;max-width:58ch}
+.head{margin-bottom:56px}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(40px) rotateX(8deg);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* highlight cards (3D tilt) */
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;perspective:1200px}
+@media (max-width:760px){.cards{grid-template-columns:1fr}}
+.tilt{transform-style:preserve-3d;transition:transform .25s ease-out;will-change:transform}
+.hcard{position:relative;padding:30px 28px;border-radius:20px;background:linear-gradient(160deg,rgba(76,40,140,.55),rgba(26,12,52,.7));border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08);display:flex;gap:20px;align-items:flex-start;overflow:hidden}
+.hcard::after{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),rgba(192,132,252,.22),transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none}
+.hcard:hover::after{opacity:1}
+.icon3d{flex:none;width:64px;height:64px;border-radius:18px;display:grid;place-items:center;font-size:1.8rem;transform:translateZ(40px);background:linear-gradient(145deg,#a855f7,#6d28d9);box-shadow:0 14px 30px rgba(109,40,217,.6),inset 0 2px 6px rgba(255,255,255,.35),inset 0 -6px 12px rgba(0,0,0,.25)}
+.icon3d.c2{background:linear-gradient(145deg,#f472b6,#be185d);box-shadow:0 14px 30px rgba(190,24,93,.5),inset 0 2px 6px rgba(255,255,255,.35),inset 0 -6px 12px rgba(0,0,0,.25)}
+.icon3d.c3{background:linear-gradient(145deg,#22d3ee,#0e7490);box-shadow:0 14px 30px rgba(14,116,144,.55),inset 0 2px 6px rgba(255,255,255,.35),inset 0 -6px 12px rgba(0,0,0,.25)}
+.icon3d.c4{background:linear-gradient(145deg,#fbbf24,#c2410c);box-shadow:0 14px 30px rgba(194,65,12,.5),inset 0 2px 6px rgba(255,255,255,.35),inset 0 -6px 12px rgba(0,0,0,.25)}
+.hcard h3{font-size:1.12rem;font-weight:600;transform:translateZ(24px)}
+.hcard p{color:var(--muted);font-size:.93rem;margin-top:6px;transform:translateZ(14px)}
+.hcard .pill{display:inline-block;margin-top:14px;font-size:.75rem;padding:5px 12px;border-radius:999px;border:1px solid rgba(192,132,252,.4);color:#e9d5ff;transform:translateZ(18px)}
+
+/* skills orbit */
+.orbit-sec{text-align:center}
+.orbit-sec .sub{margin-left:auto;margin-right:auto}
+.orbit{position:relative;height:520px;margin-top:20px}
+.core{position:absolute;left:50%;top:50%;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:1.8rem;background:radial-gradient(circle at 35% 30%,#d8b4fe,#7c3aed 45%,#2e1065 80%);box-shadow:0 0 60px 10px rgba(139,92,246,.55),0 0 160px 40px rgba(139,92,246,.25),inset -10px -14px 30px rgba(0,0,0,.4);z-index:50;animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 80px 18px rgba(139,92,246,.7),0 0 200px 60px rgba(139,92,246,.3),inset -10px -14px 30px rgba(0,0,0,.4)}}
+.ring{position:absolute;left:50%;top:50%;border:1px solid rgba(192,132,252,.25);border-radius:50%;transform:translate(-50%,-50%) rotateX(72deg);pointer-events:none}
+.orbit-stage{position:absolute;inset:0;perspective:900px}
+.chip{position:absolute;left:50%;top:50%;padding:9px 16px;border-radius:999px;font-size:.88rem;white-space:nowrap;background:var(--glass-strong);border:1px solid rgba(192,132,252,.35);backdrop-filter:blur(6px);box-shadow:0 8px 24px rgba(0,0,0,.35);will-change:transform,opacity}
+@media (max-width:600px){.orbit{height:440px}.chip{font-size:.78rem;padding:7px 12px}.core{width:92px;height:92px;margin:-46px 0 0 -46px;font-size:1.4rem}}
 
 /* projects */
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-@media (max-width:760px){.grid{grid-template-columns:1fr}}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
-.card:hover{border-color:var(--accent);transform:translateY(-2px)}
-.card.feature{grid-column:1/-1}
-.card .kind{font-family:"JetBrains Mono",monospace;font-size:.75rem;color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
-.card h3{font-size:1.25rem;margin:8px 0 10px;letter-spacing:-.01em}
-.card p{color:var(--muted);font-size:.96rem}
-.card ul{color:var(--muted);font-size:.93rem;margin:12px 0 0 18px}
-.metric{display:flex;gap:28px;margin-top:18px;flex-wrap:wrap}
-.metric div b{font-size:1.5rem;display:block;color:var(--text)}
-.metric div span{font-size:.82rem;color:var(--muted)}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:20px}
-.tag{font-family:"JetBrains Mono",monospace;font-size:.74rem;background:var(--chip);padding:4px 9px;border-radius:6px;color:var(--muted)}
-.card a.more{margin-top:16px;font-weight:600;font-size:.9rem;color:var(--accent);text-decoration:none}
-.card a.more:hover{text-decoration:underline}
+.project{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:0;margin-bottom:120px;position:relative}
+.project:last-child{margin-bottom:0}
+.project.flip{grid-template-columns:1fr 1.05fr}
+.project.flip .p-visual{order:2}
+.p-visual{perspective:1400px;position:relative;z-index:1}
+.window{border-radius:16px;overflow:hidden;background:#150b2a;border:1px solid rgba(192,132,252,.3);box-shadow:0 40px 80px rgba(0,0,0,.55),0 0 80px rgba(139,92,246,.25);transform:rotateY(14deg) rotateX(6deg);transition:transform .4s ease-out}
+.project.flip .window{transform:rotateY(-14deg) rotateX(6deg)}
+.bar{display:flex;align-items:center;gap:6px;padding:11px 14px;background:rgba(255,255,255,.04);border-bottom:1px solid var(--line)}
+.bar i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840}
+.bar span{margin-left:10px;font-size:.75rem;color:var(--muted)}
+.wbody{padding:22px;min-height:250px;font-size:.84rem}
+.p-text{position:relative;z-index:2}
+.project:not(.flip) .p-text{margin-left:-60px;text-align:right}
+.project.flip .p-text{margin-right:-60px}
+.p-text .eyebrow{margin-bottom:4px}
+.p-text h3{font-size:clamp(1.5rem,2.6vw,2rem);font-weight:600;margin-bottom:18px}
+.gbox{padding:24px 26px;border-radius:16px;background:linear-gradient(135deg,rgba(80,44,140,.62),rgba(40,20,80,.5));border:1px solid rgba(192,132,252,.28);backdrop-filter:blur(16px);box-shadow:0 24px 60px rgba(0,0,0,.4);color:#ddd3f5;font-size:.95rem;text-align:left}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.project:not(.flip) .tags{justify-content:flex-end}
+.tag{font-family:"JetBrains Mono",monospace;font-size:.75rem;color:#d8c8ff;padding:4px 10px;border-radius:8px;background:rgba(139,92,246,.14);border:1px solid rgba(139,92,246,.25)}
+.plink{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:.9rem;color:var(--pink);text-decoration:none;font-weight:500}
+.plink:hover{text-decoration:underline}
+@media (max-width:860px){
+  .project,.project.flip{grid-template-columns:1fr;gap:0;margin-bottom:90px}
+  .project.flip .p-visual{order:0}
+  .project:not(.flip) .p-text,.project.flip .p-text{margin:-40px 12px 0;text-align:left}
+  .project:not(.flip) .tags{justify-content:flex-start}
+  .window,.project.flip .window{transform:rotateX(10deg)}
+}
 
-/* skills */
-.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-@media (max-width:860px){.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:480px){.skills{grid-template-columns:1fr}}
-.skill h4{font-size:.95rem;margin-bottom:10px}
-.skill .tags{padding-top:0}
+/* window contents */
+.bars{display:flex;align-items:flex-end;gap:34px;height:170px;padding:0 20px;border-bottom:1px solid var(--line)}
+.bars div{flex:1;border-radius:10px 10px 0 0;position:relative;transform-origin:bottom;transform:scaleY(0);transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.in .bars div{transform:scaleY(1)}
+.bars div b{position:absolute;top:-28px;left:0;right:0;text-align:center;font-size:1.05rem}
+.bars .b1{height:28%;background:linear-gradient(#64748b,#334155)}
+.bars .b2{height:95%;background:linear-gradient(#e879f9,#7c3aed);box-shadow:0 0 30px rgba(192,132,252,.5)}
+.blabels{display:flex;gap:34px;padding:10px 20px 0;color:var(--muted);font-size:.78rem}.blabels span{flex:1;text-align:center}
+pre.code{font-family:"JetBrains Mono",monospace;font-size:.8rem;line-height:1.7;color:#cbb8f5;white-space:pre-wrap}
+.k{color:#f0abfc}.s{color:#86efac}.n{color:#67e8f9}.c{color:#7c6d9c}
+.dash{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.kpi{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;padding:10px}
+.kpi small{color:var(--muted);font-size:.7rem;display:block}.kpi b{font-size:1.05rem}
+.spark{grid-column:1/-1;height:110px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:10px;padding:8px}
+.chat{display:flex;flex-direction:column;gap:10px}
+.msg{max-width:82%;padding:9px 13px;border-radius:14px;font-size:.8rem}
+.msg.u{align-self:flex-end;background:linear-gradient(135deg,#7c3aed,#a21caf);border-bottom-right-radius:4px}
+.msg.a{background:rgba(255,255,255,.06);border:1px solid var(--line);border-bottom-left-radius:4px;color:#e4dafa}
+.msg.t{align-self:center;font-family:"JetBrains Mono",monospace;font-size:.7rem;color:var(--cyan);background:none;padding:2px}
+.menu{display:grid;gap:10px}
+.dish{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.dish span{display:flex;gap:10px;align-items:center}.dish em{font-style:normal;font-size:1.2rem}
 
-/* about + contact */
-.about{display:grid;grid-template-columns:1.4fr 1fr;gap:40px}
-@media (max-width:760px){.about{grid-template-columns:1fr}}
-.about p{color:var(--muted);margin-bottom:14px}
-.facts{align-self:start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
-.facts div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.93rem}
-.facts div:last-child{border:0}
-.facts span{color:var(--muted)}
-.contact{text-align:center}
+/* about */
+.about{display:grid;grid-template-columns:1.3fr 1fr;gap:56px;align-items:center}
+@media (max-width:860px){.about{grid-template-columns:1fr;gap:36px}}
+.about p{color:var(--muted);margin-top:16px}
+.stats3d{display:grid;grid-template-columns:1fr 1fr;gap:18px;perspective:1000px}
+.stat{padding:24px 20px;border-radius:18px;background:var(--glass);border:1px solid var(--line);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.stat b{display:block;font-size:2rem;font-weight:600;line-height:1.1}
+.stat span{color:var(--muted);font-size:.85rem}
+
+/* contact */
+.contact{text-align:center;padding-bottom:80px}
+.contact .sub{margin:14px auto 0}
 .contact .cta{justify-content:center}
-footer{padding:32px 0;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);text-align:center}
+.portal{position:relative;margin:0 auto 34px;width:110px;height:110px;perspective:600px}
+.portal div{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(192,132,252,.6);animation:spin 6s linear infinite}
+.portal div:nth-child(2){inset:12px;border-color:rgba(103,232,249,.55);animation-duration:4.5s;animation-direction:reverse}
+.portal div:nth-child(3){inset:26px;border-color:rgba(240,171,252,.7);animation-duration:3s}
+@keyframes spin{from{transform:rotateX(65deg) rotateZ(0)}to{transform:rotateX(65deg) rotateZ(360deg)}}
+footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:var(--muted);font-size:.85rem}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  .bars div{transform:none}
+}
 </style>
 </head>
 <body>
-<nav>
+
+<nav id="nav">
   <div class="wrap">
-    <a class="logo" href="#top">abhay<span>.</span>chavda</a>
+    <a class="logo" href="#top" aria-label="Home">AC</a>
     <div class="links">
-      <a href="#projects">Projects</a>
+      <a class="hide-sm" href="#what">What I do</a>
       <a class="hide-sm" href="#skills">Skills</a>
-      <a class="hide-sm" href="#about">About</a>
+      <a href="#projects">Projects</a>
       <a href="#contact">Contact</a>
-      <button id="theme" aria-label="Toggle dark mode">◐</button>
     </div>
   </div>
 </nav>
 
 <header class="hero" id="top">
+  <div id="scene" aria-hidden="true"></div>
   <div class="wrap">
-    <div class="eyebrow">// AI/ML &amp; backend developer</div>
-    <h1>Hi, I'm Abhay. I turn models into products.</h1>
-    <p class="lede">I build machine-learning APIs, AI agents and reinforcement learning systems, and wire them into full-stack apps with FastAPI, React and the cloud. My work focuses on e-commerce intelligence: pricing, seller analytics and automated customer support.</p>
-    <div class="cta">
-      <a class="btn primary" href="#projects">View projects →</a>
-      <a class="btn" href="https://github.com/Abhay-Chavda" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn" href="#contact">Get in touch</a>
-    </div>
-    <div class="stats">
-      <div class="stat"><b>95%</b><span>win rate of my PPO agent (from a 28% baseline)</span></div>
-      <div class="stat"><b>5+</b><span>shipped ML, AI and full-stack projects</span></div>
-      <div class="stat"><b>FastAPI</b><span>my go-to for production-style APIs</span></div>
+    <div class="hero-inner">
+      <div class="hello reveal">
+        <div class="avatar"><span>AC</span><img src="https://github.com/Abhay-Chavda.png" alt="Abhay Chavda" onerror="this.remove()"></div>
+        <div><small>Hello! I'm</small><b>Abhay Chavda</b></div>
+      </div>
+      <h1 class="reveal">I turn models into <span class="grad">real products.</span></h1>
+      <p class="lede reveal">AI/ML and backend developer. I build machine-learning APIs, AI agents and reinforcement learning systems, and ship them as full-stack apps with FastAPI, React and the cloud.</p>
+      <div class="cta reveal">
+        <a class="btn primary" href="#projects">Explore my work →</a>
+        <a class="btn" href="https://github.com/Abhay-Chavda" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/abhay-chavda" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
     </div>
   </div>
+  <div class="scroll-hint"><span>Scroll</span><i></i></div>
 </header>
 
-<section id="projects">
+<section id="what">
+  <div class="glow" style="width:420px;height:420px;background:#6d28d9;left:-160px;top:40px"></div>
   <div class="wrap">
-    <h2>Selected projects</h2>
-    <p class="sub">A mix of internship work, research experiments and full-stack builds.</p>
-    <div class="grid">
-
-      <article class="card feature">
-        <div class="kind">Reinforcement learning</div>
-        <h3>RL Card Battle Agent</h3>
-        <p>A custom Gymnasium environment for a real-time, card-based battle game, with a PPO agent trained to choose which cards to deploy and when. It includes a random-agent baseline, multi-seed training and evaluation scripts, and tests for the environment.</p>
-        <div class="metric">
-          <div><b>28%</b><span>random baseline win rate</span></div>
-          <div><b>95%</b><span>PPO win rate (seed 7)</span></div>
-          <div><b>100k</b><span>training timesteps</span></div>
-        </div>
-        <div class="tags"><span class="tag">Python</span><span class="tag">Stable-Baselines3</span><span class="tag">PPO</span><span class="tag">Gymnasium</span></div>
-        <a class="more" href="https://github.com/Abhay-Chavda/Reinforcement_Learning_Clash_Royale" target="_blank" rel="noopener">View on GitHub →</a>
-      </article>
-
-      <article class="card">
-        <div class="kind">Machine learning · Internship</div>
-        <h3>BuyBox Price Predictor API</h3>
-        <p>Recommends the best selling price for a marketplace listing by scoring candidate prices on price × probability of winning the Buy Box. The public version reproduces the internship pipeline on synthetic data.</p>
-        <ul><li>Feature engineering on seller and competitor history</li><li>Swagger docs, Pydantic validation, Docker image</li></ul>
-        <div class="tags"><span class="tag">FastAPI</span><span class="tag">scikit-learn</span><span class="tag">Pandas</span><span class="tag">Docker</span></div>
-        <a class="more" href="https://github.com/Abhay-Chavda/BuyBox-Predictor" target="_blank" rel="noopener">View on GitHub →</a>
-      </article>
-
-      <article class="card">
-        <div class="kind">Full-stack · AI agents</div>
-        <h3>Seller Intelligence</h3>
-        <p>A seller operations platform that tracks sales across platforms: revenue dashboard, inventory with low-stock alerts, orders, and exports, plus an Azure AI Foundry agent that can call the app's own tools.</p>
-        <ul><li>JWT auth, SQLAlchemy models, REST API</li><li>React + TypeScript frontend</li></ul>
-        <div class="tags"><span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Azure AI</span></div>
-        <a class="more" href="https://github.com/Abhay-Chavda/Seller-Intellegence" target="_blank" rel="noopener">View on GitHub →</a>
-      </article>
-
-      <article class="card">
-        <div class="kind">AI agents</div>
-        <h3>WillowCommerce Support Agent</h3>
-        <p>An AI customer-support agent that checks, cancels and refunds orders through a FastAPI + PostgreSQL order API. It always fetches order state and applies business rules before acting, and turns API conflicts into friendly replies.</p>
-        <div class="tags"><span class="tag">Azure AI Foundry</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">OpenAPI tools</span></div>
-        <a class="more" href="https://github.com/Abhay-Chavda/WillowCommerce-API" target="_blank" rel="noopener">View on GitHub →</a>
-      </article>
-
-      <article class="card">
-        <div class="kind">Web · Team project</div>
-        <h3>Moments Restro</h3>
-        <p>A full-stack restaurant management system for menus, orders and customer interactions, built with a team as a college web development project.</p>
-        <div class="tags"><span class="tag">JavaScript</span><span class="tag">Node.js</span><span class="tag">HTML/CSS</span></div>
-        <a class="more" href="https://github.com/Abhay-Chavda/Momento-Restro" target="_blank" rel="noopener">View on GitHub →</a>
-      </article>
-
+    <div class="head reveal">
+      <div class="eyebrow">// what I do</div>
+      <h2>Where data science meets <span class="grad">engineering</span></h2>
+      <p class="sub">I take models out of notebooks and turn them into things people can call, trust and build on.</p>
+    </div>
+    <div class="cards">
+      <div class="hcard tilt reveal"><div class="icon3d">📈</div><div><h3>ML-powered APIs</h3><p>Pricing models and predictions served through FastAPI, with validation, docs and Docker.</p><span class="pill">Internship · Buy Box pricing</span></div></div>
+      <div class="hcard tilt reveal"><div class="icon3d c2">🤖</div><div><h3>AI agents</h3><p>Support and seller agents on Azure AI Foundry that act on real APIs and follow business rules.</p><span class="pill">Azure AI · tool calling</span></div></div>
+      <div class="hcard tilt reveal"><div class="icon3d c3">🎮</div><div><h3>Reinforcement learning</h3><p>Custom game environments and PPO agents that learn strategy from scratch.</p><span class="pill">28% → 95% win rate</span></div></div>
+      <div class="hcard tilt reveal"><div class="icon3d c4">🧩</div><div><h3>Full-stack apps</h3><p>Dashboards and web apps with React, TypeScript, Node.js and SQL databases.</p><span class="pill">React · FastAPI · PostgreSQL</span></div></div>
     </div>
   </div>
 </section>
 
-<section id="skills">
+<section id="skills" class="orbit-sec">
   <div class="wrap">
-    <h2>Skills</h2>
-    <p class="sub">Tools I use regularly across my projects.</p>
-    <div class="skills">
-      <div class="skill"><h4>Languages</h4><div class="tags"><span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">TypeScript</span><span class="tag">SQL</span><span class="tag">HTML/CSS</span></div></div>
-      <div class="skill"><h4>ML &amp; RL</h4><div class="tags"><span class="tag">scikit-learn</span><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Stable-Baselines3</span><span class="tag">Gymnasium</span></div></div>
-      <div class="skill"><h4>Backend &amp; AI</h4><div class="tags"><span class="tag">FastAPI</span><span class="tag">SQLAlchemy</span><span class="tag">PostgreSQL</span><span class="tag">Azure AI Foundry</span><span class="tag">JWT</span></div></div>
-      <div class="skill"><h4>Frontend &amp; Ops</h4><div class="tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Docker</span><span class="tag">Vercel</span><span class="tag">Render</span><span class="tag">Git</span></div></div>
+    <div class="head reveal" style="margin-bottom:0">
+      <div class="eyebrow">// my universe</div>
+      <h2>Tools in my <span class="grad">orbit</span></h2>
+      <p class="sub">The stack I reach for across ML, backend and frontend work.</p>
     </div>
+    <div class="orbit" id="orbit">
+      <div class="ring" style="width:78%;height:78%;max-width:760px;max-height:760px;aspect-ratio:1"></div>
+      <div class="ring" style="width:52%;height:52%;max-width:500px;max-height:500px;aspect-ratio:1"></div>
+      <div class="core">AC</div>
+      <div class="orbit-stage" id="stage"></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="glow" style="width:520px;height:520px;background:#7e22ce;right:-220px;top:200px"></div>
+  <div class="glow" style="width:420px;height:420px;background:#4338ca;left:-200px;bottom:300px"></div>
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">// featured projects</div>
+      <h2>Things I've <span class="grad">built</span></h2>
+    </div>
+
+    <article class="project reveal">
+      <div class="p-visual"><div class="window tilt-win">
+        <div class="bar"><i></i><i></i><i></i><span>evaluate_ppo.py · 100 episodes</span></div>
+        <div class="wbody">
+          <div class="bars" style="margin-top:34px"><div class="b1"><b>28%</b></div><div class="b2"><b>95%</b></div></div>
+          <div class="blabels"><span>Random agent</span><span>PPO agent</span></div>
+        </div>
+      </div></div>
+      <div class="p-text">
+        <div class="eyebrow">Reinforcement learning</div>
+        <h3>RL Card Battle Agent</h3>
+        <div class="gbox">A custom Gymnasium environment for a real-time card battle game, with a PPO agent that learns which cards to deploy and when. Includes a random baseline, multi-seed training and evaluation, and environment tests. The trained agent wins 95% of games against a 28% baseline.</div>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Stable-Baselines3</span><span class="tag">PPO</span><span class="tag">Gymnasium</span></div>
+        <a class="plink" href="https://github.com/Abhay-Chavda/Reinforcement_Learning_Clash_Royale" target="_blank" rel="noopener">View on GitHub ↗</a>
+      </div>
+    </article>
+
+    <article class="project flip reveal">
+      <div class="p-visual"><div class="window tilt-win">
+        <div class="bar"><i></i><i></i><i></i><span>POST /predict</span></div>
+        <div class="wbody"><pre class="code"><span class="c"># candidate prices scored by price × P(win)</span>
+{
+  <span class="k">"recommended_price"</span>: <span class="n">24.49</span>,
+  <span class="k">"win_probability"</span>: <span class="n">0.87</span>,
+  <span class="k">"expected_value"</span>: <span class="n">21.31</span>,
+  <span class="k">"candidates_evaluated"</span>: <span class="n">120</span>,
+  <span class="k">"model"</span>: <span class="s">"buybox-synthetic-v1"</span>
+}</pre></div>
+      </div></div>
+      <div class="p-text">
+        <div class="eyebrow">Machine learning · Internship</div>
+        <h3>BuyBox Price Predictor API</h3>
+        <div class="gbox">Recommends the best selling price for a marketplace listing by scoring candidate prices on price × probability of winning the Buy Box. The public version rebuilds the internship pipeline on synthetic data, with feature engineering, Swagger docs and Docker.</div>
+        <div class="tags"><span class="tag">FastAPI</span><span class="tag">scikit-learn</span><span class="tag">Pandas</span><span class="tag">Docker</span></div>
+        <a class="plink" href="https://github.com/Abhay-Chavda/BuyBox-Predictor" target="_blank" rel="noopener">View on GitHub ↗</a>
+      </div>
+    </article>
+
+    <article class="project reveal">
+      <div class="p-visual"><div class="window tilt-win">
+        <div class="bar"><i></i><i></i><i></i><span>Seller Intelligence · Dashboard</span></div>
+        <div class="wbody"><div class="dash">
+          <div class="kpi"><small>Revenue</small><b>₹4.2L</b></div>
+          <div class="kpi"><small>Units sold</small><b>1,384</b></div>
+          <div class="kpi"><small>Low stock</small><b style="color:#f9a8d4">7</b></div>
+          <div class="spark"><svg viewBox="0 0 300 90" width="100%" height="100%" preserveAspectRatio="none"><defs><linearGradient id="sg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c084fc" stop-opacity=".5"/><stop offset="1" stop-color="#c084fc" stop-opacity="0"/></linearGradient></defs><path d="M0 70 L30 62 L60 66 L90 48 L120 52 L150 36 L180 40 L210 26 L240 30 L270 14 L300 18 L300 90 L0 90Z" fill="url(#sg)"/><path d="M0 70 L30 62 L60 66 L90 48 L120 52 L150 36 L180 40 L210 26 L240 30 L270 14 L300 18" fill="none" stroke="#e879f9" stroke-width="2.5"/></svg></div>
+        </div></div>
+      </div></div>
+      <div class="p-text">
+        <div class="eyebrow">Full-stack · AI agents</div>
+        <h3>Seller Intelligence</h3>
+        <div class="gbox">A seller operations platform that tracks sales across platforms: revenue dashboard, inventory with low-stock alerts, orders and exports. An Azure AI Foundry agent can call the app's own tools. JWT auth, SQLAlchemy and a React + TypeScript frontend.</div>
+        <div class="tags"><span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Azure AI</span></div>
+        <a class="plink" href="https://github.com/Abhay-Chavda/Seller-Intellegence" target="_blank" rel="noopener">View on GitHub ↗</a>
+      </div>
+    </article>
+
+    <article class="project flip reveal">
+      <div class="p-visual"><div class="window tilt-win">
+        <div class="bar"><i></i><i></i><i></i><span>WillowCommerce · Support</span></div>
+        <div class="wbody"><div class="chat">
+          <div class="msg u">Can I cancel order #10482?</div>
+          <div class="msg t">→ GET /orders/10482 · status: shipped</div>
+          <div class="msg a">Sorry, that order has already shipped, so it can't be cancelled. Once it arrives, I can help you start a return.</div>
+          <div class="msg u">Okay, thanks!</div>
+        </div></div>
+      </div></div>
+      <div class="p-text">
+        <div class="eyebrow">AI agents</div>
+        <h3>WillowCommerce Support Agent</h3>
+        <div class="gbox">An AI customer-support agent that checks, cancels and refunds orders through a FastAPI + PostgreSQL order API. It always fetches the order and applies business rules before acting, and turns API conflicts into friendly replies.</div>
+        <div class="tags"><span class="tag">Azure AI Foundry</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span></div>
+        <a class="plink" href="https://github.com/Abhay-Chavda/WillowCommerce-API" target="_blank" rel="noopener">View on GitHub ↗</a>
+      </div>
+    </article>
+
+    <article class="project reveal">
+      <div class="p-visual"><div class="window tilt-win">
+        <div class="bar"><i></i><i></i><i></i><span>Moments Restro · Menu</span></div>
+        <div class="wbody"><div class="menu">
+          <div class="dish"><span><em>🍕</em>Margherita Pizza</span><b>₹299</b></div>
+          <div class="dish"><span><em>🍜</em>Hakka Noodles</span><b>₹189</b></div>
+          <div class="dish"><span><em>🥗</em>Garden Salad</span><b>₹149</b></div>
+          <div class="dish"><span><em>🧁</em>Choco Cupcake</span><b>₹99</b></div>
+        </div></div>
+      </div></div>
+      <div class="p-text">
+        <div class="eyebrow">Web · Team project</div>
+        <h3>Moments Restro</h3>
+        <div class="gbox">A full-stack restaurant management system for menus, orders and customer interactions, built with a team as a college web development project.</div>
+        <div class="tags"><span class="tag">JavaScript</span><span class="tag">Node.js</span><span class="tag">HTML/CSS</span></div>
+        <a class="plink" href="https://github.com/Abhay-Chavda/Momento-Restro" target="_blank" rel="noopener">View on GitHub ↗</a>
+      </div>
+    </article>
   </div>
 </section>
 
 <section id="about">
   <div class="wrap about">
-    <div>
-      <h2>About me</h2>
-      <p class="sub" style="margin-bottom:20px">Student developer based in India.</p>
-      <p>I enjoy the part of software where data science meets engineering: taking a model out of a notebook and making it something people can call, trust and build on.</p>
-      <p>During my internship I worked on Buy Box pricing for marketplace sellers, which got me interested in e-commerce intelligence. Since then I've been building AI agents that act on real APIs and experimenting with reinforcement learning for game-playing agents.</p>
+    <div class="reveal">
+      <div class="eyebrow">// about me</div>
+      <h2>Student developer, <span class="grad">based in India</span></h2>
+      <p>During my internship I worked on Buy Box pricing for marketplace sellers, which got me hooked on e-commerce intelligence. Since then I've been building AI agents that act on real APIs and training reinforcement learning agents to play games.</p>
+      <p>I'm happiest at the point where a model becomes a product: clean APIs, solid validation and something people actually use.</p>
     </div>
-    <div class="facts">
-      <div><span>Focus</span><b>ML APIs · AI agents · RL</b></div>
-      <div><span>Location</span><b>India</b></div>
-      <div><span>Stack</span><b>Python · FastAPI · React</b></div>
-      <div><span>Status</span><b>Open to opportunities</b></div>
+    <div class="stats3d">
+      <div class="stat tilt reveal"><b class="grad">95%</b><span>RL agent win rate</span></div>
+      <div class="stat tilt reveal"><b class="grad">5+</b><span>shipped projects</span></div>
+      <div class="stat tilt reveal"><b class="grad">3</b><span>AI agents built</span></div>
+      <div class="stat tilt reveal"><b class="grad">1</b><span>ML internship</span></div>
     </div>
   </div>
 </section>
 
 <section id="contact" class="contact">
-  <div class="wrap">
-    <h2>Let's work together</h2>
-    <p class="sub" style="margin:0 auto 8px">I'm open to internships, full-time roles and interesting collaborations.</p>
+  <div class="glow" style="width:460px;height:460px;background:#7c3aed;left:50%;top:0;transform:translateX(-50%);opacity:.35"></div>
+  <div class="wrap reveal">
+    <div class="portal"><div></div><div></div><div></div></div>
+    <h2>Let's build something <span class="grad">together</span></h2>
+    <p class="sub">I'm open to internships, full-time roles and interesting collaborations.</p>
     <div class="cta">
       <a class="btn primary" href="https://www.linkedin.com/in/abhay-chavda" target="_blank" rel="noopener">Message me on LinkedIn</a>
       <a class="btn" href="https://github.com/Abhay-Chavda" target="_blank" rel="noopener">GitHub</a>
@@ -226,17 +382,143 @@ footer{padding:32px 0;color:var(--muted);font-size:.85rem;border-top:1px solid v
   </div>
 </section>
 
-<footer>© <span id="y"></span> Abhay Chavda · Built with plain HTML &amp; CSS</footer>
+<footer>© <span id="y"></span> Abhay Chavda · Designed &amp; built with three.js</footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-document.getElementById('y').textContent=new Date().getFullYear();
-const root=document.documentElement;
-try{const t=localStorage.getItem('theme');if(t)root.dataset.theme=t;}catch(e){}
-document.getElementById('theme').onclick=()=>{
-  const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
-  root.dataset.theme=dark?'light':'dark';
-  try{localStorage.setItem('theme',root.dataset.theme);}catch(e){}
-};
+document.getElementById('y').textContent = new Date().getFullYear();
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* nav */
+const nav = document.getElementById('nav');
+addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 20), {passive:true});
+
+/* reveal on scroll */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.15});
+document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (el.closest('.cards,.stats3d') ? (i % 4) * 90 : 0) + 'ms'; io.observe(el); });
+
+/* 3D tilt for cards and windows */
+const fine = matchMedia('(pointer:fine)').matches;
+if (fine && !reduce) {
+  document.querySelectorAll('.tilt').forEach(el => {
+    el.addEventListener('mousemove', e => {
+      const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      el.style.transitionDelay = '0ms';
+      el.style.transform = `perspective(900px) rotateY(${(x - .5) * 14}deg) rotateX(${(.5 - y) * 14}deg) translateZ(10px)`;
+      el.style.setProperty('--mx', x * 100 + '%'); el.style.setProperty('--my', y * 100 + '%');
+    });
+    el.addEventListener('mouseleave', () => el.style.transform = '');
+  });
+  document.querySelectorAll('.tilt-win').forEach(el => {
+    const flip = el.closest('.flip'); const base = flip ? -14 : 14;
+    el.parentElement.addEventListener('mousemove', e => {
+      const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      el.style.transform = `rotateY(${base * .3 + x * 10}deg) rotateX(${-y * 10}deg) scale(1.02)`;
+    });
+    el.parentElement.addEventListener('mouseleave', () => el.style.transform = '');
+  });
+}
+
+/* skills orbit (pseudo-3D) */
+const skills = ['Python','FastAPI','Stable-Baselines3','scikit-learn','Pandas','NumPy','React','TypeScript','Node.js','PostgreSQL','SQLAlchemy','Azure AI Foundry','Docker','Gymnasium','Git'];
+const stage = document.getElementById('stage'), orbit = document.getElementById('orbit');
+const chips = skills.map((s, i) => { const c = document.createElement('div'); c.className = 'chip'; c.textContent = s; stage.appendChild(c); return {el:c, a:i / skills.length * Math.PI * 2, ring:i % 2}; });
+let ot = 0;
+function drawOrbit() {
+  const w = orbit.clientWidth, h = orbit.clientHeight;
+  chips.forEach(c => {
+    const R = c.ring ? Math.min(w * .4, 400) : Math.min(w * .26, 260);
+    const a = c.a + ot * (c.ring ? 1 : -1.3);
+    const narrow = w < 600, x = Math.cos(a) * R, z = Math.sin(a), y = z * R * (narrow ? .9 : .32) + (c.ring ? 10 : -10);
+    const s = .72 + (z + 1) * .2;
+    c.el.style.transform = `translate(-50%,-50%) translate(${x}px,${y}px) scale(${s})`;
+    c.el.style.opacity = .35 + (z + 1) * .33;
+    c.el.style.zIndex = z > 0 ? 60 : 10;
+    c.el.style.filter = z < -.3 ? 'blur(1px)' : 'none';
+  });
+}
+function orbitLoop() { ot += .0035; drawOrbit(); requestAnimationFrame(orbitLoop); }
+reduce ? drawOrbit() : orbitLoop();
+addEventListener('resize', drawOrbit);
+
+/* three.js hero */
+(function () {
+  if (!window.THREE) return;
+  const host = document.getElementById('scene');
+  const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  host.appendChild(renderer.domElement);
+  const scene = new THREE.Scene();
+  const cam = new THREE.PerspectiveCamera(45, 1, .1, 200);
+  cam.position.set(0, 0, 14);
+
+  const group = new THREE.Group(); scene.add(group);
+
+  // glowing core
+  const core = new THREE.Mesh(new THREE.IcosahedronGeometry(2.1, 1), new THREE.MeshStandardMaterial({color:0x7c3aed, emissive:0x4c1d95, roughness:.25, metalness:.6, flatShading:true}));
+  group.add(core);
+  const wire = new THREE.Mesh(new THREE.IcosahedronGeometry(2.9, 1), new THREE.MeshBasicMaterial({color:0xc084fc, wireframe:true, transparent:true, opacity:.35}));
+  group.add(wire);
+  // halo sprite
+  const cv = document.createElement('canvas'); cv.width = cv.height = 128;
+  const g = cv.getContext('2d'), rg = g.createRadialGradient(64,64,0,64,64,64);
+  rg.addColorStop(0,'rgba(192,132,252,.9)'); rg.addColorStop(.4,'rgba(139,92,246,.35)'); rg.addColorStop(1,'rgba(0,0,0,0)');
+  g.fillStyle = rg; g.fillRect(0,0,128,128);
+  const halo = new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv), transparent:true, depthWrite:false, blending:THREE.AdditiveBlending}));
+  halo.scale.set(12,12,1); group.add(halo);
+
+  // rings with orbiting moons
+  const rings = [];
+  [[4.2,0xc084fc,1.25,.2],[5.4,0x67e8f9,1.05,-.5],[6.6,0xf0abfc,1.4,.8]].forEach(([r,col,tx,tz],i) => {
+    const pivot = new THREE.Group(); pivot.rotation.set(tx, 0, tz); group.add(pivot);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(r, .018, 8, 160), new THREE.MeshBasicMaterial({color:col, transparent:true, opacity:.55}));
+    ring.rotation.x = Math.PI / 2; pivot.add(ring);
+    const moon = new THREE.Mesh(new THREE.SphereGeometry(.16 + i * .04, 20, 20), new THREE.MeshBasicMaterial({color:col}));
+    pivot.add(moon);
+    rings.push({moon, r, speed:.5 - i * .12, off:i * 2});
+  });
+
+  // star field
+  const N = 1400, pos = new Float32Array(N * 3);
+  for (let i = 0; i < N; i++) { pos[i*3] = (Math.random()-.5)*80; pos[i*3+1] = (Math.random()-.5)*50; pos[i*3+2] = (Math.random()-.5)*60 - 10; }
+  const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const stars = new THREE.Points(sg, new THREE.PointsMaterial({color:0xd8b4fe, size:.07, transparent:true, opacity:.8}));
+  scene.add(stars);
+
+  scene.add(new THREE.AmbientLight(0x8b5cf6, .6));
+  const l1 = new THREE.PointLight(0xf0abfc, 2.2, 40); l1.position.set(6, 5, 8); scene.add(l1);
+  const l2 = new THREE.PointLight(0x67e8f9, 1.6, 40); l2.position.set(-7, -4, 6); scene.add(l2);
+
+  let mx = 0, my = 0;
+  addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, {passive:true});
+
+  function size() {
+    const w = host.clientWidth, h = host.clientHeight;
+    renderer.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix();
+    const wide = w > 860;
+    group.position.set(wide ? 6.2 : 0, wide ? 0 : 2.5, wide ? 0 : -8);
+    group.scale.setScalar(wide ? .82 : .9);
+    host.style.opacity = wide ? 1 : .4;
+  }
+  size(); addEventListener('resize', size);
+
+  let visible = true;
+  new IntersectionObserver(([e]) => visible = e.isIntersecting).observe(host);
+  const clock = new THREE.Clock();
+  function frame() {
+    const t = clock.getElapsedTime();
+    core.rotation.set(t * .25, t * .35, 0);
+    wire.rotation.set(-t * .12, -t * .18, 0);
+    rings.forEach(o => { const a = t * o.speed + o.off; o.moon.position.set(Math.cos(a) * o.r, 0, Math.sin(a) * o.r); });
+    stars.rotation.y = t * .01;
+    group.rotation.y += ((mx * .6) - group.rotation.y) * .04;
+    group.rotation.x += ((my * .4) - group.rotation.x) * .04;
+    group.position.y += (Math.sin(t * .8) * .15 - (group.position.y - (innerWidth > 860 ? 0 : 2.5))) * .05;
+    renderer.render(scene, cam);
+  }
+  function loop() { if (visible) frame(); requestAnimationFrame(loop); }
+  reduce ? frame() : loop();
+})();
 </script>
 </body>
 </html>
